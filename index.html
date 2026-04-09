@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chala Feyisa | Professional Web Developer & Influencer</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 10%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 120px 10%;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53, #ffd93d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .typed-text {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+
+        /* Service Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b6b;
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Business Inquiry Form */
+        .business-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #ff8e53;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .service-option {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .service-option.selected {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            border-color: transparent;
+        }
+
+        .service-option:hover {
+            transform: scale(1.05);
+        }
+
+        .service-option i {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+        }
+
+        .success-message {
+            background: rgba(76, 175, 80, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-right: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,107,107,0.6);
+        }
+
+        .btn-outline {
+            border: 2px solid #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .btn-outline:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff6b6b;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 50px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .service-options {
+                grid-template-columns: 1fr;
+            }
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-container">
+        <div class="logo">Chala Feyisa</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work With Me</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>I'm <span class="gradient-text">Chala Feyisa</span></h1>
+        <div class="typed-text" id="typed-text"></div>
+        <p class="hero-description" style="margin-top:20px">
+            🎓 3rd Year IT Student @ Haramaya University<br>
+            💻 Professional Web Developer & Designer<br>
+            📱 Social Media Influencer
+        </p>
+        <a href="#work" class="btn btn-primary">Hire Me Now</a>
+        <a href="#services" class="btn btn-outline">My Services</a>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div>Projects</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100+</div>
+                <div>Happy Clients</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div>Support</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100K+</div>
+                <div>Followers</div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="chala.jpg" alt="Chala Feyisa" style="width:100%; max-width:400px; border-radius:30px; box-shadow:0 20px 40px rgba(0,0,0,0.3);" onerror="this.src='https://via.placeholder.com/400x400?text=Chala+Feyisa'">
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+    <div style="width:100%">
+        <h2 class="section-title">My <span class="gradient-text">Services</span></h2>
+        <p class="section-subtitle">What I offer to help your business grow</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Web Development</h3>
+                <p>Modern, responsive websites that convert visitors into customers. E-commerce, business websites, and web applications.</p>
+                <p style="margin-top:15px; color:#ff6b6b;">Starting from $200</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-paint-brush"></i>
+                <h3>UI/UX Design</h3>
+                <p>Beautiful, user-friendly interfaces that create amazing experiences for your customers.</p>
+                <p style="margin-top:15px; color:#ff6b6b;">Starting from $150</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Social Media Management</h3>
+                <p>Grow your brand on Instagram, TikTok, and other platforms with engaging content and strategies.</p>
+                <p style="margin-top:15px; color:#ff6b6b;">Starting from $100/month</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-bullhorn"></i>
+                <h3>Influencer Marketing</h3>
+                <p>Promote your products to my 100K+ followers across social media platforms.</p>
+                <p style="margin-top:15px; color:#ff6b6b;">Contact for pricing</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Work With Me - Business Inquiry Form -->
+<section id="work">
+    <div style="width:100%">
+        <h2 class="section-title">Work <span class="gradient-text">With Me</span></h2>
+        <p class="section-subtitle">Fill out this form to request my services for your business</p>
+        
+        <div class="business-form">
+            <form id="businessInquiryForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name *</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-building"></i> Business/Company Name</label>
+                        <input type="text" id="businessName" placeholder="Your business or company name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address *</label>
+                        <input type="email" id="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="0924496881" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-cog"></i> Select Service You Need *</label>
+                    <div class="service-options">
+                        <div class="service-option" data-service="web">
+                            <i class="fas fa-laptop-code"></i>
+                            <span>Web Development</span>
+                        </div>
+                        <div class="service-option" data-service="design">
+                            <i class="fas fa-paint-brush"></i>
+                            <span>UI/UX Design</span>
+                        </div>
+                        <div class="service-option" data-service="social">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Social Media</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedService" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-tasks"></i> Project Scope *</label>
+                    <select id="projectScope" required>
+                        <option value="">Select project size</option>
+                        <option value="small">Small (1-2 weeks)</option>
+                        <option value="medium">Medium (2-4 weeks)</option>
+                        <option value="large">Large (1-3 months)</option>
+                        <option value="ongoing">Ongoing / Retainer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-dollar-sign"></i> Budget Range</label>
+                    <select id="budget">
+                        <option value="">Select your budget</option>
+                        <option value="100-300">$100 - $300</option>
+                        <option value="300-500">$300 - $500</option>
+                        <option value="500-1000">$500 - $1000</option>
+                        <option value="1000+">$1000+</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Project Description *</label>
+                    <textarea id="description" rows="5" placeholder="Describe your project, goals, and what you need help with..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> Expected Start Date</label>
+                    <input type="date" id="startDate">
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Business Inquiry
+                </button>
+                <div id="formSuccess" class="success-message"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <div style="width:100%">
+        <h2 class="section-title">Contact <span class="gradient-text">Directly</span></h2>
+        <p class="section-subtitle">Prefer to reach out directly? Here's how:</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Phone / WhatsApp</h3>
+                <p style="font-size:1.5rem; color:#ff6b6b;">0924496881</p>
+                <p>Available 9 AM - 9 PM</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p style="font-size:1.2rem; color:#ff6b6b;">chalafeyisa24@gmail.com</p>
+                <p>Response within 24 hours</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Location</h3>
+                <p>Bekoji Town, Ethiopia 🇪🇹</p>
+                <p>Available worldwide (Remote)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Chala Feyisa | Professional Web Developer & Designer | Haramaya University</p>
+    <p>Born: 01/03/2004 | Bekoji Town, Ethiopia</p>
+</footer>
+
+<script>
+    // Typewriter Effect
+    const words = ["Professional Web Developer", "UI/UX Designer", "Social Media Influencer", "Available for Hire"];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typedTextSpan = document.getElementById("typed-text");
+
+    function typeEffect() {
+        if (!typedTextSpan) return;
+        const currentWord = words[wordIndex];
+        if (isDeleting) {
+            typedTextSpan.textContent = currentWord.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            typedTextSpan.textContent = currentWord.substring(0, charIndex + 1);
+            charIndex++;
+        }
+        if (!isDeleting && charIndex === currentWord.length) {
+            isDeleting = true;
+            setTimeout(typeEffect, 2000);
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            setTimeout(typeEffect, 500);
+        } else {
+            setTimeout(typeEffect, isDeleting ? 100 : 150);
+        }
+    }
+    typeEffect();
+
+    // Service Selection
+    const serviceOptions = document.querySelectorAll('.service-option');
+    const selectedServiceInput = document.getElementById('selectedService');
+
+    serviceOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            serviceOptions.forEach(opt => opt.classList.remove('selected'));
+            option.classList.add('selected');
+            selectedServiceInput.value = option.querySelector('span').textContent;
+        });
+    });
+
+    // Form Submission - CONNECTED TO BACKEND
+    const form = document.getElementById('businessInquiryForm');
+    const successDiv = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = {
+            fullName: document.getElementById('fullName').value,
+            businessName: document.getElementById('businessName').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            service: selectedServiceInput.value,
+            projectScope: document.getElementById('projectScope').value,
+            budget: document.getElementById('budget').value,
+            description: document.getElementById('description').value,
+            startDate: document.getElementById('startDate').value
+        };
+
+        // Validate required fields
+        if (!formData.fullName || !formData.email || !formData.phone || !formData.service || !formData.projectScope || !formData.description) {
+            successDiv.style.display = 'block';
+            successDiv.style.background = 'rgba(244,67,54,0.3)';
+            successDiv.style.color = '#f44336';
+            successDiv.textContent = '❌ Please fill all required fields!';
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 3000);
+            return;
+        }
+
+        // Show loading
+        const submitBtn = form.querySelector('.submit-btn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        submitBtn.disabled = true;
+
+        try {
+            // Send to backend API
+            const response = await fetch('/api/inquiries', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                successDiv.style.display = 'block';
+                successDiv.style.background = 'rgba(76,175,80,0.3)';
+                successDiv.style.color = '#4caf50';
+                successDiv.innerHTML = '✅ ' + result.message;
+                
+                form.reset();
+                serviceOptions.forEach(opt => opt.classList.remove('selected'));
+                selectedServiceInput.value = '';
+            } else {
+                successDiv.style.display = 'block';
+                successDiv.style.background = 'rgba(244,67,54,0.3)';
+                successDiv.style.color = '#f44336';
+                successDiv.innerHTML = '❌ ' + (result.message || 'Error sending inquiry');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            successDiv.style.display = 'block';
+            successDiv.style.background = 'rgba(244,67,54,0.3)';
+            successDiv.style.color = '#f44336';
+            successDiv.innerHTML = '❌ Server error. Make sure backend is running (npm start)';
+        } finally {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 5000);
+        }
+    });
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // Navbar Background
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 100) {
+            nav.style.background = 'rgba(0,0,0,0.9)';
+        } else {
+            nav.style.background = 'rgba(0,0,0,0.3)';
+        }
+    });
+</script>
+</body>
+</html>

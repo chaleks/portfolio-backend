@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Chala Feyisa</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            padding: 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 30px; color: #ff6b6b; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .stat-number { font-size: 2rem; font-weight: bold; color: #ff6b6b; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        th { background: rgba(255,107,107,0.3); }
+        .status-pending { color: #ffa500; }
+        .status-contacted { color: #4caf50; }
+        .status-completed { color: #2196f3; }
+        select, button {
+            padding: 5px 10px;
+            margin: 2px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        .refresh-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+        .view-btn {
+            background: #2196f3;
+            color: white;
+        }
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+        .delete-btn:hover {
+            background: #c82333;
+        }
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255,255,255,0.5);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+        }
+        .modal-content h3 { margin-bottom: 20px; color: #ff6b6b; }
+        .modal-content p { margin: 10px 0; }
+        .close-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .confirm-delete {
+            background: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .cancel-delete {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .success-msg {
+            background: rgba(76,175,80,0.3);
+            color: #4caf50;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Chala Feyisa - Admin Dashboard</h1>
+        
+        <div id="successMsg" class="success-msg"></div>
+        
+        <div class="stats">
+            <div class="stat-card"><div class="stat-number" id="totalCount">0</div><div>Total Inquiries</div></div>
+            <div class="stat-card"><div class="stat-number" id="pendingCount">0</div><div>Pending</div></div>
+            <div class="stat-card"><div class="stat-number" id="contactedCount">0</div><div>Contacted</div></div>
+            <div class="stat-card"><div class="stat-number" id="completedCount">0</div><div>Completed</div></div>
+        </div>
+        
+        <button class="refresh-btn" onclick="loadInquiries()">🔄 Refresh Data</button>
+        
+        <div style="overflow-x: auto;">
+            <table id="inquiriesTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Project Scope</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr><td colspan="9" class="no-data">Loading inquiries......</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <h3>📋 Inquiry Details</h3>
+            <div id="modalDetails"></div>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3>⚠️ Confirm Delete</h3>
+            <p>Are you sure you want to delete this inquiry?</p>
+            <p style="color: #ff6b6b; font-weight: bold;" id="deleteInquiryName"></p>
+            <button class="cancel-delete" onclick="closeDeleteModal()">Cancel</button>
+            <button class="confirm-delete" id="confirmDeleteBtn">Delete</button>
+        </div>
+    </div>
+
+    <script>
+        let deleteId = null;
+        
+        function showMessage(msg, isSuccess = true) {
+            const msgDiv = document.getElementById('successMsg');
+            msgDiv.textContent = msg;
+            msgDiv.style.backgroundColor = isSuccess ? 'rgba(76,175,80,0.3)' : 'rgba(244,67,54,0.3)';
+            msgDiv.style.color = isSuccess ? '#4caf50' : '#f44336';
+            msgDiv.style.display = 'block';
+            setTimeout(() => {
+                msgDiv.style.display = 'none';
+            }, 3000);
+        }
+        
+        async function loadInquiries() {
+            try {
+                const response = await fetch('/api/inquiries');
+                const inquiries = await response.json();
+                
+                document.getElementById('totalCount').textContent = inquiries.length;
+                document.getElementById('pendingCount').textContent = inquiries.filter(i => i.status === 'pending').length;
+                document.getElementById('contactedCount').textContent = inquiries.filter(i => i.status === 'contacted').length;
+                document.getElementById('completedCount').textContent = inquiries.filter(i => i.status === 'completed').length;
+                
+                const tbody = document.getElementById('tableBody');
+                
+                if (inquiries.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="9" class="no-data">No inquiries yet. Submit a test inquiry from your website!</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = inquiries.map(inquiry => `
+                    <tr>
+                        <td>${inquiry.id}</td>
+                        <td>${inquiry.fullName || inquiry.name || 'N/A'}</td>
+                        <td>${inquiry.email}</td>
+                        <td>${inquiry.phone}</td>
+                        <td>${inquiry.service}</td>
+                        <td>${inquiry.projectScope || 'N/A'}</td>
+                        <td class="status-${inquiry.status}">${inquiry.status}</td>
+                        <td>${inquiry.date}</td>
+                        <td>
+                            <select onchange="updateStatus(${inquiry.id}, this.value)">
+                                <option value="pending" ${inquiry.status === 'pending' ? 'selected' : ''}>Pending</option>
+                                <option value="contacted" ${inquiry.status === 'contacted' ? 'selected' : ''}>Contacted</option>
+                                <option value="completed" ${inquiry.status === 'completed' ? 'selected' : ''}>Completed</option>
+                            </select>
+                            <button class="view-btn" onclick="viewDetails(${inquiry.id})">View</button>
+                            <button class="delete-btn" onclick="confirmDelete(${inquiry.id}, '${inquiry.fullName || inquiry.name}')">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('tableBody').innerHTML = '<tr><td colspan="9" class="no-data">Error loading inquiries. Make sure server is running (npm start)</td></tr>';
+            }
+        }
+        
+        async function updateStatus(id, status) {
+            try {
+                const response = await fetch('/api/inquiries/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id, status })
+                });
+                if (response.ok) {
+                    showMessage('Status updated successfully!');
+                    loadInquiries();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Error updating status', false);
+            }
+        }
+        
+        async function viewDetails(id) {
+            try {
+                const response = await fetch('/api/inquiries');
+                const inquiries = await response.json();
+                const inquiry = inquiries.find(i => i.id == id);
+                if (inquiry) {
+                    const modal = document.getElementById('detailsModal');
+                    const details = document.getElementById('modalDetails');
+                    details.innerHTML = `
+                        <p><strong>ID:</strong> ${inquiry.id}</p>
+                        <p><strong>Full Name:</strong> ${inquiry.fullName || inquiry.name || 'N/A'}</p>
+                        <p><strong>Business Name:</strong> ${inquiry.businessName || 'N/A'}</p>
+                        <p><strong>Email:</strong> ${inquiry.email}</p>
+                        <p><strong>Phone:</strong> ${inquiry.phone}</p>
+                        <p><strong>Service:</strong> ${inquiry.service}</p>
+                        <p><strong>Project Scope:</strong> ${inquiry.projectScope || 'N/A'}</p>
+                        <p><strong>Budget:</strong> ${inquiry.budget || 'N/A'}</p>
+                        <p><strong>Description:</strong> ${inquiry.description || 'N/A'}</p>
+                        <p><strong>Start Date:</strong> ${inquiry.startDate || 'N/A'}</p>
+                        <p><strong>Date Submitted:</strong> ${inquiry.date}</p>
+                        <p><strong>Status:</strong> ${inquiry.status}</p>
+                    `;
+                    modal.style.display = 'flex';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        function confirmDelete(id, name) {
+            deleteId = id;
+            document.getElementById('deleteInquiryName').textContent = `Inquiry from: ${name}`;
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+        
+        async function deleteInquiry() {
+            if (!deleteId) return;
+            
+            try {
+                console.log(`Attempting to delete ID: ${deleteId}`);
+                
+                const response = await fetch(`/api/inquiries/${deleteId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                console.log('Delete response:', result);
+                
+                if (response.ok && result.success) {
+                    showMessage('Inquiry deleted successfully!');
+                    closeDeleteModal();
+                    loadInquiries();
+                } else {
+                    showMessage(result.message || 'Error deleting inquiry', false);
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
+                showMessage('Network error. Make sure server is running.', false);
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('detailsModal').style.display = 'none';
+        }
+        
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            deleteId = null;
+        }
+        
+        document.getElementById('confirmDeleteBtn').onclick = deleteInquiry;
+        
+        // Load on page load
+        loadInquiries();
+        
+        // Auto refresh every 10 seconds
+        setInterval(loadInquiries, 10000);
+    </script>
+</body>
+</html>
